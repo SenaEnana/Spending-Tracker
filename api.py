@@ -11,17 +11,6 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Spending Tracker API", version="1.0.0")
 
-# app.add_middleware(
-#     CORSMiddleware,
-#     allow_origins=[
-#         "https://super-duper-computing-machine-44rqpx64jgr2jrrw-5173.app.github.dev",
-#         "http://localhost:8000",
-#     ],
-#     allow_credentials=True,
-#     allow_methods=["*"],
-#     allow_headers=["*"],
-# )
-
 def database_path() -> Path:
     data_dir = Path(os.getenv("DATA_DIR", "."))
     data_dir.mkdir(parents=True, exist_ok=True)
