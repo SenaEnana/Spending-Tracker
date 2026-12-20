@@ -11,16 +11,16 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Spending Tracker API", version="1.0.0")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "https://super-duper-computing-machine-44rqpx64jgr2jrrw-5173.app.github.dev",
-        "http://localhost:8000",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=[
+#         "https://super-duper-computing-machine-44rqpx64jgr2jrrw-5173.app.github.dev",
+#         "http://localhost:8000",
+#     ],
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
 
 def database_path() -> Path:
     data_dir = Path(os.getenv("DATA_DIR", "."))
@@ -65,12 +65,23 @@ class Budget(BaseModel):
     amount: float = Field(ge=0, le=1_000_000_000)
 
 
-origins = [origin.strip().rstrip("/") for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if origin.strip()]
+default_origins = [
+    "https://super-duper-computing-machine-44rqpx64jgr2jrrw-5173.app.github.dev",
+    "http://localhost:5173",
+]
+env_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+origins = env_origins or default_origins
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
