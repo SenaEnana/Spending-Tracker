@@ -33,4 +33,4 @@ The Blueprint uses a Render Starter web service and a 1 GB persistent disk so SQ
 The existing local `spending.db` is not uploaded by deployment, and the hosted database starts empty. If you need the expenses already on your computer, export/import them before relying on the hosted instance. Keep a separate backup of the SQLite file. Anyone who can reach the deployed site can use its API; this version does not include user accounts or sign-in, so deploy it only to a URL you are comfortable sharing. Recommendations are rule-based reminders, not personalized financial advice.
 
 
-Will be fixed in the final steps 
+<!-- Will be fixed in the final steps  -->
