@@ -1,50 +1,145 @@
-from datetime import date
+import os
 import sqlite3
+from datetime import date
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
-app = FastAPI(title='Spending Tracker API')
-app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173'], allow_methods=['*'], allow_headers=['*'])
-DB='spending.db'
-def connect():
-    c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
-with connect() as c:
-    c.execute('CREATE TABLE IF NOT EXISTS expenses(id INTEGER PRIMARY KEY, description TEXT NOT NULL, amount REAL NOT NULL, category TEXT NOT NULL, date TEXT NOT NULL)')
-    c.execute('CREATE TABLE IF NOT EXISTS budgets(category TEXT PRIMARY KEY, amount REAL NOT NULL)')
+
+def database_path() -> Path:
+    data_dir = Path(os.getenv("DATA_DIR", "."))
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir / "spending.db"
+
+
+def connect() -> sqlite3.Connection:
+    connection = sqlite3.connect(database_path())
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def initialize_database() -> None:
+    with connect() as connection:
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS expenses ("
+            "id INTEGER PRIMARY KEY, description TEXT NOT NULL, amount REAL NOT NULL, "
+            "category TEXT NOT NULL, date TEXT NOT NULL)"
+        )
+        connection.execute(
+            "CREATE TABLE IF NOT EXISTS budgets (category TEXT PRIMARY KEY, amount REAL NOT NULL)"
+        )
+
+
 class Expense(BaseModel):
-    description:str=Field(min_length=1,max_length=80); amount:float=Field(gt=0); category:str; date:date
-class Budget(BaseModel): amount:float=Field(ge=0)
-@app.get('/expenses')
+    description: str = Field(min_length=1, max_length=80)
+    amount: float = Field(gt=0, le=1_000_000_000)
+    category: str = Field(min_length=1, max_length=40)
+    date: date
+
+    @field_validator("description", "category")
+    @classmethod
+    def strip_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("This field cannot be blank")
+        return value
+
+
+class Budget(BaseModel):
+    amount: float = Field(ge=0, le=1_000_000_000)
+
+
+app = FastAPI(title="Spending Tracker API", version="1.0.0")
+origins = [origin.strip().rstrip("/") for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if origin.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
+
+
+@app.on_event("startup")
+def startup() -> None:
+    initialize_database()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/expenses")
 def list_expenses():
-    with connect() as c: return [dict(r) for r in c.execute('SELECT * FROM expenses ORDER BY date,id')]
-@app.post('/expenses')
-def add_expense(x:Expense):
-    with connect() as c:
-        cur=c.execute('INSERT INTO expenses(description,amount,category,date) VALUES(?,?,?,?)',(x.description.strip(),x.amount,x.category,x.date.isoformat())); return {'id':cur.lastrowid}
-@app.delete('/expenses/{item_id}')
-def delete_expense(item_id:int):
-    with connect() as c:
-        cur=c.execute('DELETE FROM expenses WHERE id=?',(item_id,))
-        if not cur.rowcount: raise HTTPException(404,'Expense not found')
-    return {'deleted':True}
-@app.get('/budgets')
+    with connect() as connection:
+        return [dict(row) for row in connection.execute("SELECT * FROM expenses ORDER BY date DESC, id DESC")]
+
+
+@app.post("/expenses", status_code=201)
+def add_expense(item: Expense):
+    with connect() as connection:
+        cursor = connection.execute(
+            "INSERT INTO expenses(description, amount, category, date) VALUES (?, ?, ?, ?)",
+            (item.description, item.amount, item.category, item.date.isoformat()),
+        )
+        return {"id": cursor.lastrowid}
+
+
+@app.delete("/expenses/{item_id}")
+def delete_expense(item_id: int):
+    with connect() as connection:
+        cursor = connection.execute("DELETE FROM expenses WHERE id = ?", (item_id,))
+        if not cursor.rowcount:
+            raise HTTPException(status_code=404, detail="Expense not found")
+    return {"deleted": True}
+
+
+@app.get("/budgets")
 def get_budgets():
-    with connect() as c: return {r['category']:r['amount'] for r in c.execute('SELECT * FROM budgets')}
-@app.put('/budgets/{category}')
-def set_budget(category:str,x:Budget):
-    with connect() as c: c.execute('INSERT OR REPLACE INTO budgets VALUES(?,?)',(category,x.amount))
-    return {'category':category,'amount':x.amount}
-@app.get('/recommendations')
-def recommendations():
-    month=date.today().strftime('%Y-%m'); tips=[]
-    with connect() as c:
-        rows=c.execute('SELECT category,SUM(amount) spent FROM expenses WHERE substr(date,1,7)=? GROUP BY category',(month,)).fetchall()
-        budgets={r['category']:r['amount'] for r in c.execute('SELECT * FROM budgets')}
-    for r in rows:
-        spent=r['spent']; limit=budgets.get(r['category'],0)
-        if limit and spent>=limit: tips.append(f"{r['category']} is at or above your monthly budget ({spent:.0f} of {limit:.0f} ETB). Consider pausing non-essential spending in this category.")
-        elif limit and spent/limit>=.75: tips.append(f"You have used {spent/limit:.0%} of your {r['category']} budget. Check what remains before spending more.")
-    if not tips and rows: tips.append('Keep recording purchases through the month. Reviewing small, frequent expenses can reveal where you have room to adjust.')
-    if not rows: tips.append('Start by recording expenses for a week, then set realistic limits for the categories where most of your money goes.')
-    return {'recommendations':tips}
+    with connect() as connection:
+        return {row["category"]: row["amount"] for row in connection.execute("SELECT * FROM budgets")}
+
+
+@app.put("/budgets/{category}")
+def set_budget(category: str, item: Budget):
+    category = category.strip()
+    if not category or len(category) > 40:
+        raise HTTPException(status_code=422, detail="Category must be between 1 and 40 characters")
+    with connect() as connection:
+        connection.execute("INSERT OR REPLACE INTO budgets(category, amount) VALUES (?, ?)", (category, item.amount))
+    return {"category": category, "amount": item.amount}
+
+
+@app.get("/recommendations")
+def recommendations(month: str | None = None):
+    selected_month = month or date.today().strftime("%Y-%m")
+    if len(selected_month) != 7 or selected_month[4] != "-":
+        raise HTTPException(status_code=422, detail="Month must use YYYY-MM format")
+    try:
+        date.fromisoformat(f"{selected_month}-01")
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail="Month must use YYYY-MM format") from error
+
+    with connect() as connection:
+        rows = connection.execute(
+            "SELECT category, SUM(amount) AS spent FROM expenses "
+            "WHERE substr(date, 1, 7) = ? GROUP BY category ORDER BY spent DESC",
+            (selected_month,),
+        ).fetchall()
+        budgets = {row["category"]: row["amount"] for row in connection.execute("SELECT * FROM budgets")}
+
+    tips = []
+    for row in rows:
+        spent = row["spent"]
+        limit = budgets.get(row["category"], 0)
+        if limit and spent >= limit:
+            tips.append(f"{row['category']} is at or above its monthly budget ({spent:,.0f} of {limit:,.0f} ETB).")
+        elif limit and spent / limit >= 0.75:
+            tips.append(f"You have used {spent / limit:.0%} of your {row['category']} budget. Check what remains before spending more.")
+    if not tips and rows:
+        tips.append("Keep recording purchases through the month to see where you have room to adjust.")
+    if not rows:
+        tips.append("Start by recording expenses for this month, then set realistic limits for your spending categories.")
+    return {"recommendations": tips}
