@@ -91,6 +91,20 @@ export function FinanceModal({
                 ))}
               </select>
             </label>
+            <label>
+              Monthly limit (ETB)
+              <input
+                autoFocus
+                required
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                value={budgetForm.amount}
+                onChange={(e) => onChangeBudgetForm({ ...budgetForm, amount: e.target.value })}
+              />
+            </label>
+          </>
 
       </form>
     </div>
