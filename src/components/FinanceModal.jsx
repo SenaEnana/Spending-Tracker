@@ -78,6 +78,19 @@ export function FinanceModal({
               </select>
             </label>
           </>
+        ) : (
+          <>
+            <label>
+              Category
+              <select
+                value={budgetForm.category}
+                onChange={(e) => onChangeBudgetForm({ ...budgetForm, category: e.target.value })}
+              >
+                {CATEGORIES.map((category) => (
+                  <option key={category}>{category}</option>
+                ))}
+              </select>
+            </label>
 
       </form>
     </div>
