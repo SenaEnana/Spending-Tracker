@@ -43,7 +43,7 @@ def recommendations():
         budgets={r['category']:r['amount'] for r in c.execute('SELECT * FROM budgets')}
     for r in rows:
         spent=r['spent']; limit=budgets.get(r['category'],0)
-        if limit and spent>=limit: tips.append(f"{r['category']} is at or above your monthly budget ({spent:.0f} of {limit:.0f} KSh). Consider pausing non-essential spending in this category.")
+        if limit and spent>=limit: tips.append(f"{r['category']} is at or above your monthly budget ({spent:.0f} of {limit:.0f} ETB). Consider pausing non-essential spending in this category.")
         elif limit and spent/limit>=.75: tips.append(f"You have used {spent/limit:.0%} of your {r['category']} budget. Check what remains before spending more.")
     if not tips and rows: tips.append('Keep recording purchases through the month. Reviewing small, frequent expenses can reveal where you have room to adjust.')
     if not rows: tips.append('Start by recording expenses for a week, then set realistic limits for the categories where most of your money goes.')
