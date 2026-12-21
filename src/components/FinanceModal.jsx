@@ -105,7 +105,14 @@ export function FinanceModal({
               />
             </label>
           </>
-
+        )}
+        <button className="primary-button submit-button" disabled={saving}>
+          {saving ? 'Saving…' : (
+            <>
+              <Check size={17} /> {isExpense ? 'Save expense' : 'Save budget'}
+            </>
+          )}
+        </button>
       </form>
     </div>
   );
