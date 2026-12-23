@@ -45,10 +45,41 @@ select:focus-visible {
     outline-offset: 2px
 }
 
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0eb;
+    color: #868a7f;
+    font-size: 11px
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+.pagination-page {
+    padding: 0 6px;
+    color: #444a3f;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.pagination-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
 .app-shell {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 34px
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 clamp(24px, 4vw, 64px)
 }
 
 .topbar {
@@ -232,8 +263,8 @@ select:focus-visible {
 
 .overview-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr 1fr;
-    gap: 14px
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(14px, 1.6vw, 24px)
 }
 
 .total-card,
@@ -352,9 +383,9 @@ select:focus-visible {
 
 .content-grid {
     display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 15px;
-    margin-top: 15px
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr);
+    gap: clamp(16px, 1.8vw, 28px);
+    margin-top: clamp(16px, 1.8vw, 26px)
 }
 
 .panel {
@@ -511,7 +542,7 @@ select:focus-visible {
 
 .side-column {
     display: grid;
-    gap: 15px;
+    gap: clamp(16px, 1.8vw, 24px);
     align-content: start
 }
 

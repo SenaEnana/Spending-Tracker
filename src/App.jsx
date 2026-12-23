@@ -18,6 +18,8 @@ export function App() {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
     const [modal, setModal] = useState('');
+    const PAGE_SIZE = 6;
+    const [page, setPage] = useState(1);
     const [form, setForm] = useState({
         description: '',
         amount: '',
@@ -51,6 +53,18 @@ export function App() {
         result[item.category] = (result[item.category] || 0) + Number(item.amount);
         return result;
     }, {});
+
+    const totalPages = Math.max(1, Math.ceil(currentItems.length / PAGE_SIZE));
+    const safePage = Math.min(page, totalPages);
+    const pagedItems = useMemo(() => {
+        const start = (safePage - 1) * PAGE_SIZE;
+        return currentItems.slice(start, start + PAGE_SIZE);
+    }, [currentItems, safePage]);
+
+    useEffect(() => {
+        setPage(1);
+    }, [month]);
+
     const selectedDate = new Date(`${month}-01T12:00:00`);
     const elapsedDays =
         month === monthKey(new Date())
@@ -144,7 +158,12 @@ export function App() {
 
             <section className="content-grid">
                 <TransactionsPanel
-                    items={currentItems}
+                    items={pagedItems}
+                    totalCount={currentItems.length}
+                    page={safePage}
+                    pageSize={PAGE_SIZE}
+                    totalPages={totalPages}
+                    onPageChange={setPage}
                     loading={loading}
                     onAdd={() => setModal('expense')}
                     onDelete={handleDeleteExpense}
