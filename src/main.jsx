@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowDownLeft, ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDollarSign, Plus, Trash2, Wallet, X } from 'lucide-react';
 import './style.css';
 
-const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '');
+const API = (import.meta.env.VITE_API_URL || 'https://super-duper-computing-machine-44rqpx64jgr2jrrw-8000.app.github.dev').replace(/\/$/, '');
 const CATEGORIES = ['Food', 'Transport', 'Bills', 'Shopping', 'Health', 'Home', 'Education', 'Other'];
 const cash = value => `ETB ${Number(value || 0).toLocaleString('en-ET', { maximumFractionDigits: 2 })}`;
 const monthKey = date => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
