@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { API_URL, createExpense, fetchDashboardData, removeExpense, upsertBudget } from "./services/spendingApi";
+import { API_URL, authenticate, createExpense, downloadBackup, fetchDashboardData, hasSession, removeExpense, signOut, upsertBudget } from './services/spendingApi';
 import { BudgetsPanel } from './components/BudgetsPanel';
 import { FinanceModal } from './components/FinanceModal';
 import { GuideCard } from './components/GuideCard';
 import { OverviewGrid } from './components/OverviewGrid';
 import { Topbar } from './components/Topbar';
+import { SignIn } from './components/SignIn';
 import { TransactionsPanel } from './components/TransactionsPanel';
 import { monthKey, monthLabel } from './utils/format';
 
@@ -27,6 +28,7 @@ export function App() {
         date: new Date().toISOString().slice(0, 10),
     });
     const [budgetForm, setBudgetForm] = useState({ category: 'Food', amount: '' });
+    const [authenticated, setAuthenticated] = useState(hasSession());
 
     const load = useCallback(async () => {
         setLoading(true);
@@ -36,16 +38,35 @@ export function App() {
             setItems(expenseData);
             setBudgets(budgetData);
             setTips(guideData.recommendations || []);
-        } catch {
-            setError(`Could not reach the spending API at ${API_URL}. Start the API locally or check VITE_API_URL.`);
+        } catch (failure) {
+            if (failure.status === 401) {
+                signOut();
+                setAuthenticated(false);
+            }
+            setError(failure.status === 401
+                ? 'Your session expired. Please sign in again.'
+                : `Could not reach the spending API at ${API_URL}. Start the API locally or check VITE_API_URL.`);
         } finally {
             setLoading(false);
         }
     }, [month]);
 
     useEffect(() => {
-        load();
-    }, [load]);
+        if (authenticated) load();
+    }, [authenticated, load]);
+
+    async function handleSignIn(email, password, createAccount) {
+        await authenticate(email, password, createAccount);
+        setAuthenticated(true);
+    }
+
+    function handleSignOut() {
+        signOut();
+        setAuthenticated(false);
+        setItems([]);
+        setBudgets({});
+        setTips([]);
+    }
 
     const currentItems = useMemo(() => items.filter((item) => item.date.startsWith(month)), [items, month]);
     const total = currentItems.reduce((sum, item) => sum + Number(item.amount), 0);
@@ -76,6 +97,8 @@ export function App() {
         next.setMonth(next.getMonth() + delta);
         setMonth(monthKey(next));
     };
+
+    if (!authenticated) return <SignIn onSignIn={handleSignIn} />;
 
     async function handleAddExpense(event) {
         event.preventDefault();
@@ -120,7 +143,10 @@ export function App() {
 
     return (
         <main className="app-shell">
-            <Topbar onOpenExpenseModal={() => setModal('expense')} />
+            <Topbar onOpenExpenseModal={() => setModal('expense')} onBackup={async () => {
+                try { await downloadBackup(); setError(''); }
+                catch (failure) { setError(failure.message); }
+            }} onSignOut={handleSignOut} />
 
             <section className="intro" id="top">
                 <div>

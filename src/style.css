@@ -18,6 +18,55 @@
     --lime: #c9dc85
 }
 
+.utility-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    padding: 8px 4px;
+    background: transparent;
+    color: #5d6258;
+    font-size: 11px;
+    font-weight: 600
+}
+
+.utility-button:hover { color: var(--green) }
+
+.signin-shell {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f7f7f3
+}
+
+.signin-card {
+    width: min(420px, 100%);
+    padding: 34px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 18px 55px #292b2510
+}
+
+.signin-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    font: 800 20px var(--font-display);
+    letter-spacing: -.6px
+}
+
+.signin-card h1 { margin: 0; font: 700 26px var(--font-display); letter-spacing: -.8px }
+.signin-copy { margin: 9px 0 24px; color: #81847a; font-size: 13px; line-height: 1.5 }
+.signin-card label { display: block; margin-bottom: 7px; color: #5e6359; font-size: 11px; font-weight: 600 }
+.signin-card input { width: 100%; height: 43px; padding: 0 11px; border: 1px solid #e5e6de; border-radius: 7px }
+.signin-card .primary-button { width: 100%; margin-top: 17px }
+.signin-card .primary-button:disabled { opacity: .65; cursor: wait }
+.signin-error { color: #a74537; font-size: 12px }
+.auth-switch { display: block; margin: 16px auto 0; border: 0; background: transparent; color: #677a3f; font-size: 11px; font-weight: 600 }
+
 * {
     box-sizing: border-box
 }

@@ -27,7 +27,10 @@ function formatValidationDetail(detail) {
 }
 
 async function request(path, options) {
-    const response = await fetch(`${API_URL}${path}`, options);
+    const token = sessionStorage.getItem('pocketwise-token');
+    const headers = { ...(options?.headers || {}) };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const response = await fetch(`${API_URL}${path}`, { ...options, headers });
 
     if (!response.ok) {
         const statusText = response.statusText || STATUS_MESSAGES[response.status] || 'Request failed';
@@ -55,6 +58,34 @@ async function request(path, options) {
 
     if (response.status === 204) return null;
     return response.json();
+}
+
+export async function authenticate(email, password, createAccount = false) {
+    const response = await request(createAccount ? '/auth/register' : '/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+    });
+    sessionStorage.setItem('pocketwise-token', response.token);
+}
+
+export function signOut() {
+    sessionStorage.removeItem('pocketwise-token');
+}
+
+export function hasSession() {
+    return Boolean(sessionStorage.getItem('pocketwise-token'));
+}
+
+export async function downloadBackup() {
+    const backup = await request('/backup');
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `pocketwise-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
 }
 
 export function fetchDashboardData(month) {
