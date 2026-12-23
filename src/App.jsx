@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { API_URL, createExpense, fetchDashboardData, removeExpense, upsertBudget } from './api/spendingApi';
+import { API_URL, createExpense, fetchDashboardData, removeExpense, upsertBudget } from "./services/spendingApi";
 import { BudgetsPanel } from './components/BudgetsPanel';
 import { FinanceModal } from './components/FinanceModal';
 import { GuideCard } from './components/GuideCard';
