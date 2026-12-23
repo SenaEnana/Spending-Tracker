@@ -53,7 +53,7 @@ class Budget(BaseModel):
 
 
 default_origins = [
-    "https://super-duper-computing-machine-44rqpx64jgr2jrrw-5173.app.github.dev",
+    "http://localhost:8000",
     "http://localhost:5173",
 ]
 env_origins = [
