@@ -1,4 +1,3 @@
-// src/components/BudgetsPanel.jsx
 import { Plus } from 'lucide-react';
 import { cash } from '../utils/format';
 
