@@ -56,6 +56,16 @@ export function FinanceModal({
                   onChange={(e) => onChangeForm({ ...form, amount: e.target.value })}
                 />
               </label>
+              <label>
+                Date
+                <input
+                  required
+                  type="date"
+                  value={form.date}
+                  onChange={(e) => onChangeForm({ ...form, date: e.target.value })}
+                />
+              </label>
+            </div>
 
       </form>
     </div>
