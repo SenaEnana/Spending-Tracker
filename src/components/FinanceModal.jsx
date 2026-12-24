@@ -2,3 +2,14 @@
 import { Check, X } from 'lucide-react';
 import { CATEGORIES } from '../utils/format';
 
+export function FinanceModal({
+  mode,
+  saving,
+  form,
+  budgetForm,
+  onChangeForm,
+  onChangeBudgetForm,
+  onClose,
+  onSubmitExpense,
+  onSubmitBudget,
+}) 
