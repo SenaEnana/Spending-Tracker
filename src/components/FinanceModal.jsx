@@ -12,4 +12,10 @@ export function FinanceModal({
   onClose,
   onSubmitExpense,
   onSubmitBudget,
-}) 
+}) {
+  if (!mode) return null;
+  const isExpense = mode === 'expense';
+  return (
+   
+  );
+}
