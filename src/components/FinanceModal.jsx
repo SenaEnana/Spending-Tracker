@@ -16,6 +16,35 @@ export function FinanceModal({
   if (!mode) return null;
   const isExpense = mode === 'expense';
   return (
-   
+    <div
+      className="modal-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget && !saving) onClose();
+      }}
+    >
+      <form className="modal" onSubmit={isExpense ? onSubmitExpense : onSubmitBudget}>
+        <button type="button" className="modal-close" aria-label="Close" onClick={onClose}>
+          <X size={19} />
+        </button>
+        <p className="eyebrow">
+          {isExpense ? 'KEEP YOUR PICTURE CURRENT' : 'GIVE YOUR SPENDING A FRAME'}
+        </p>
+        <h2>{isExpense ? 'Add an expense' : 'Set a monthly budget'}</h2>
+        {isExpense ? (
+          <>
+            <label>
+              Description
+              <input
+                autoFocus
+                required
+                maxLength="80"
+                placeholder="e.g. Groceries"
+                value={form.description}
+                onChange={(e) => onChangeForm({ ...form, description: e.target.value })}
+              />
+            </label>
+
+      </form>
+    </div>
   );
 }
