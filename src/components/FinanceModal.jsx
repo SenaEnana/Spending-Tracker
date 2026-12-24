@@ -43,6 +43,19 @@ export function FinanceModal({
                 onChange={(e) => onChangeForm({ ...form, description: e.target.value })}
               />
             </label>
+            <div className="form-row">
+              <label>
+                Amount (ETB)
+                <input
+                  required
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+                  placeholder="0.00"
+                  value={form.amount}
+                  onChange={(e) => onChangeForm({ ...form, amount: e.target.value })}
+                />
+              </label>
 
       </form>
     </div>
