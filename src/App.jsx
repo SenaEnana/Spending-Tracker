@@ -160,6 +160,11 @@ export function App() {
         </div>
       </section>
 
+      <footer>
+        <span>pocketwise</span>
+        <span>Your entries are stored in your spending database.</span>
+      </footer>
+
 
   );
 }
