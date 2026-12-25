@@ -126,6 +126,15 @@ export function App() {
         </div>
       </section>
 
+      {error && (
+        <div className="notice" role="alert">
+          <span>{error}</span>
+          <button aria-label="Dismiss error" onClick={() => setError('')}>
+            <X size={17} />
+          </button>
+        </div>
+      )}
+
 
   );
 }
