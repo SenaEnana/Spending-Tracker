@@ -109,7 +109,23 @@ export function App() {
     <main className="app-shell">
       <Topbar onOpenExpenseModal={() => setModal('expense')} />
 
+      <section className="intro" id="top">
+        <div>
+          <p className="eyebrow">YOUR PERSONAL FINANCE DASHBOARD</p>
+          <h1>Make room for <em>what matters.</em></h1>
+          <p className="subtitle">A clear picture of your spending, one month at a time.</p>
+        </div>
+        <div className="month-control">
+          <button aria-label="Previous month" onClick={() => shiftMonth(-1)}>
+            <ChevronLeft size={19} />
+          </button>
+          <span><CalendarDays size={16} /> {monthLabel(month)}</span>
+          <button aria-label="Next month" onClick={() => shiftMonth(1)}>
+            <ChevronRight size={19} />
+          </button>
+        </div>
+      </section>
 
-    </main>
+
   );
 }
