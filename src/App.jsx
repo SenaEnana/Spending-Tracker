@@ -10,171 +10,171 @@ import { TransactionsPanel } from './components/TransactionsPanel';
 import { monthKey, monthLabel } from './utils/format';
 
 export function App() {
-  const [items, setItems] = useState([]);
-  const [budgets, setBudgets] = useState({});
-  const [tips, setTips] = useState([]);
-  const [month, setMonth] = useState(monthKey(new Date()));
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState('');
-  const [modal, setModal] = useState('');
-  const [form, setForm] = useState({
-    description: '',
-    amount: '',
-    category: 'Food',
-    date: new Date().toISOString().slice(0, 10),
-  });
-  const [budgetForm, setBudgetForm] = useState({ category: 'Food', amount: '' });
+    const [items, setItems] = useState([]);
+    const [budgets, setBudgets] = useState({});
+    const [tips, setTips] = useState([]);
+    const [month, setMonth] = useState(monthKey(new Date()));
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
+    const [error, setError] = useState('');
+    const [modal, setModal] = useState('');
+    const [form, setForm] = useState({
+        description: '',
+        amount: '',
+        category: 'Food',
+        date: new Date().toISOString().slice(0, 10),
+    });
+    const [budgetForm, setBudgetForm] = useState({ category: 'Food', amount: '' });
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const [expenseData, budgetData, guideData] = await fetchDashboardData(month);
-      setItems(expenseData);
-      setBudgets(budgetData);
-      setTips(guideData.recommendations || []);
-    } catch {
-      setError(`Could not reach the spending API at ${API_URL}. Start the API locally or check VITE_API_URL.`);
-    } finally {
-      setLoading(false);
+    const load = useCallback(async () => {
+        setLoading(true);
+        setError('');
+        try {
+            const [expenseData, budgetData, guideData] = await fetchDashboardData(month);
+            setItems(expenseData);
+            setBudgets(budgetData);
+            setTips(guideData.recommendations || []);
+        } catch {
+            setError(`Could not reach the spending API at ${API_URL}. Start the API locally or check VITE_API_URL.`);
+        } finally {
+            setLoading(false);
+        }
+    }, [month]);
+
+    useEffect(() => {
+        load();
+    }, [load]);
+
+    const currentItems = useMemo(() => items.filter((item) => item.date.startsWith(month)), [items, month]);
+    const total = currentItems.reduce((sum, item) => sum + Number(item.amount), 0);
+    const categoryTotals = currentItems.reduce((result, item) => {
+        result[item.category] = (result[item.category] || 0) + Number(item.amount);
+        return result;
+    }, {});
+    const selectedDate = new Date(`${month}-01T12:00:00`);
+    const elapsedDays =
+        month === monthKey(new Date())
+            ? new Date().getDate()
+            : new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
+
+    const shiftMonth = (delta) => {
+        const next = new Date(`${month}-02T12:00:00`);
+        next.setMonth(next.getMonth() + delta);
+        setMonth(monthKey(next));
+    };
+
+    async function handleAddExpense(event) {
+        event.preventDefault();
+        setSaving(true);
+        setError('');
+        try {
+            await createExpense({ ...form, amount: Number(form.amount) });
+            setModal('');
+            setForm({ ...form, description: '', amount: '' });
+            await load();
+        } catch (failure) {
+            setError(failure.message);
+        } finally {
+            setSaving(false);
+        }
     }
-  }, [month]);
 
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  const currentItems = useMemo(() => items.filter((item) => item.date.startsWith(month)), [items, month]);
-  const total = currentItems.reduce((sum, item) => sum + Number(item.amount), 0);
-  const categoryTotals = currentItems.reduce((result, item) => {
-    result[item.category] = (result[item.category] || 0) + Number(item.amount);
-    return result;
-  }, {});
-  const selectedDate = new Date(`${month}-01T12:00:00`);
-  const elapsedDays =
-    month === monthKey(new Date())
-      ? new Date().getDate()
-      : new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
-
-  const shiftMonth = (delta) => {
-    const next = new Date(`${month}-02T12:00:00`);
-    next.setMonth(next.getMonth() + delta);
-    setMonth(monthKey(next));
-  };
-
-  async function handleAddExpense(event) {
-    event.preventDefault();
-    setSaving(true);
-    setError('');
-    try {
-      await createExpense({ ...form, amount: Number(form.amount) });
-      setModal('');
-      setForm({ ...form, description: '', amount: '' });
-      await load();
-    } catch (failure) {
-      setError(failure.message);
-    } finally {
-      setSaving(false);
+    async function handleDeleteExpense(id) {
+        setError('');
+        try {
+            await removeExpense(id);
+            await load();
+        } catch (failure) {
+            setError(failure.message);
+        }
     }
-  }
 
-  async function handleDeleteExpense(id) {
-    setError('');
-    try {
-      await removeExpense(id);
-      await load();
-    } catch (failure) {
-      setError(failure.message);
+    async function handleSaveBudget(event) {
+        event.preventDefault();
+        setSaving(true);
+        setError('');
+        try {
+            await upsertBudget(budgetForm.category, Number(budgetForm.amount));
+            setModal('');
+            await load();
+        } catch (failure) {
+            setError(failure.message);
+        } finally {
+            setSaving(false);
+        }
     }
-  }
 
-  async function handleSaveBudget(event) {
-    event.preventDefault();
-    setSaving(true);
-    setError('');
-    try {
-      await upsertBudget(budgetForm.category, Number(budgetForm.amount));
-      setModal('');
-      await load();
-    } catch (failure) {
-      setError(failure.message);
-    } finally {
-      setSaving(false);
-    }
-  }
+    return (
+        <main className="app-shell">
+            <Topbar onOpenExpenseModal={() => setModal('expense')} />
 
-  return (
-    <main className="app-shell">
-      <Topbar onOpenExpenseModal={() => setModal('expense')} />
+            <section className="intro" id="top">
+                <div>
+                    <p className="eyebrow">YOUR PERSONAL FINANCE DASHBOARD</p>
+                    <h1>Make room for <em>what matters.</em></h1>
+                    <p className="subtitle">A clear picture of your spending, one month at a time.</p>
+                </div>
+                <div className="month-control">
+                    <button aria-label="Previous month" onClick={() => shiftMonth(-1)}>
+                        <ChevronLeft size={19} />
+                    </button>
+                    <span><CalendarDays size={16} /> {monthLabel(month)}</span>
+                    <button aria-label="Next month" onClick={() => shiftMonth(1)}>
+                        <ChevronRight size={19} />
+                    </button>
+                </div>
+            </section>
 
-      <section className="intro" id="top">
-        <div>
-          <p className="eyebrow">YOUR PERSONAL FINANCE DASHBOARD</p>
-          <h1>Make room for <em>what matters.</em></h1>
-          <p className="subtitle">A clear picture of your spending, one month at a time.</p>
-        </div>
-        <div className="month-control">
-          <button aria-label="Previous month" onClick={() => shiftMonth(-1)}>
-            <ChevronLeft size={19} />
-          </button>
-          <span><CalendarDays size={16} /> {monthLabel(month)}</span>
-          <button aria-label="Next month" onClick={() => shiftMonth(1)}>
-            <ChevronRight size={19} />
-          </button>
-        </div>
-      </section>
+            {error && (
+                <div className="notice" role="alert">
+                    <span>{error}</span>
+                    <button aria-label="Dismiss error" onClick={() => setError('')}>
+                        <X size={17} />
+                    </button>
+                </div>
+            )}
 
-      {error && (
-        <div className="notice" role="alert">
-          <span>{error}</span>
-          <button aria-label="Dismiss error" onClick={() => setError('')}>
-            <X size={17} />
-          </button>
-        </div>
-      )}
+            <OverviewGrid
+                month={month}
+                total={total}
+                count={currentItems.length}
+                avgDaily={total / Math.max(1, elapsedDays)}
+                categoryCount={Object.keys(categoryTotals).length}
+            />
 
-      <OverviewGrid
-        month={month}
-        total={total}
-        count={currentItems.length}
-        avgDaily={total / Math.max(1, elapsedDays)}
-        categoryCount={Object.keys(categoryTotals).length}
-      />
+            <section className="content-grid">
+                <TransactionsPanel
+                    items={currentItems}
+                    loading={loading}
+                    onAdd={() => setModal('expense')}
+                    onDelete={handleDeleteExpense}
+                />
+                <div className="side-column">
+                    <BudgetsPanel
+                        budgets={budgets}
+                        categoryTotals={categoryTotals}
+                        onOpenBudgetModal={() => setModal('budget')}
+                    />
+                    <GuideCard loading={loading} tips={tips} />
+                </div>
+            </section>
 
-      <section className="content-grid">
-        <TransactionsPanel
-          items={currentItems}
-          loading={loading}
-          onAdd={() => setModal('expense')}
-          onDelete={handleDeleteExpense}
-        />
-        <div className="side-column">
-          <BudgetsPanel
-            budgets={budgets}
-            categoryTotals={categoryTotals}
-            onOpenBudgetModal={() => setModal('budget')}
-          />
-          <GuideCard loading={loading} tips={tips} />
-        </div>
-      </section>
+            <footer>
+                <span>pocketwise</span>
+                <span>Your entries are stored in your spending database.</span>
+            </footer>
 
-      <footer>
-        <span>pocketwise</span>
-        <span>Your entries are stored in your spending database.</span>
-      </footer>
-
-      <FinanceModal
-        mode={modal}
-        saving={saving}
-        form={form}
-        budgetForm={budgetForm}
-        onChangeForm={setForm}
-        onChangeBudgetForm={setBudgetForm}
-        onClose={() => setModal('')}
-        onSubmitExpense={handleAddExpense}
-        onSubmitBudget={handleSaveBudget}
-      />
-    </main>
-  );
+            <FinanceModal
+                mode={modal}
+                saving={saving}
+                form={form}
+                budgetForm={budgetForm}
+                onChangeForm={setForm}
+                onChangeBudgetForm={setBudgetForm}
+                onClose={() => setModal('')}
+                onSubmitExpense={handleAddExpense}
+                onSubmitBudget={handleSaveBudget}
+            />
+        </main>
+    );
 }
