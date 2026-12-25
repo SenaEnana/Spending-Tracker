@@ -90,3 +90,17 @@ export function App() {
     }
   }
 
+  async function handleSaveBudget(event) {
+    event.preventDefault();
+    setSaving(true);
+    setError('');
+    try {
+      await upsertBudget(budgetForm.category, Number(budgetForm.amount));
+      setModal('');
+      await load();
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setSaving(false);
+    }
+  }
