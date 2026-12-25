@@ -79,3 +79,14 @@ export function App() {
       setSaving(false);
     }
   }
+
+  async function handleDeleteExpense(id) {
+    setError('');
+    try {
+      await removeExpense(id);
+      await load();
+    } catch (failure) {
+      setError(failure.message);
+    }
+  }
+
