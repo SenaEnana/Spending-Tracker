@@ -63,3 +63,19 @@ export function App() {
     next.setMonth(next.getMonth() + delta);
     setMonth(monthKey(next));
   };
+
+  async function handleAddExpense(event) {
+    event.preventDefault();
+    setSaving(true);
+    setError('');
+    try {
+      await createExpense({ ...form, amount: Number(form.amount) });
+      setModal('');
+      setForm({ ...form, description: '', amount: '' });
+      await load();
+    } catch (failure) {
+      setError(failure.message);
+    } finally {
+      setSaving(false);
+    }
+  }
