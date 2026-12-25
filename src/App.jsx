@@ -143,6 +143,23 @@ export function App() {
         categoryCount={Object.keys(categoryTotals).length}
       />
 
+      <section className="content-grid">
+        <TransactionsPanel
+          items={currentItems}
+          loading={loading}
+          onAdd={() => setModal('expense')}
+          onDelete={handleDeleteExpense}
+        />
+        <div className="side-column">
+          <BudgetsPanel
+            budgets={budgets}
+            categoryTotals={categoryTotals}
+            onOpenBudgetModal={() => setModal('budget')}
+          />
+          <GuideCard loading={loading} tips={tips} />
+        </div>
+      </section>
+
 
   );
 }
