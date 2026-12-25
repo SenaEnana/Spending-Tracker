@@ -165,6 +165,17 @@ export function App() {
         <span>Your entries are stored in your spending database.</span>
       </footer>
 
-
+      <FinanceModal
+        mode={modal}
+        saving={saving}
+        form={form}
+        budgetForm={budgetForm}
+        onChangeForm={setForm}
+        onChangeBudgetForm={setBudgetForm}
+        onClose={() => setModal('')}
+        onSubmitExpense={handleAddExpense}
+        onSubmitBudget={handleSaveBudget}
+      />
+    </main>
   );
 }
