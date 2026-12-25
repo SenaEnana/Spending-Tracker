@@ -106,6 +106,10 @@ export function App() {
   }
 
   return (
+    <main className="app-shell">
+      <Topbar onOpenExpenseModal={() => setModal('expense')} />
 
+
+    </main>
   );
 }
