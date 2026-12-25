@@ -1,4 +1,3 @@
-// src/App.jsx
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { API_URL, createExpense, fetchDashboardData, removeExpense, upsertBudget } from './api/spendingApi';
