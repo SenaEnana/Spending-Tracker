@@ -135,6 +135,14 @@ export function App() {
         </div>
       )}
 
+      <OverviewGrid
+        month={month}
+        total={total}
+        count={currentItems.length}
+        avgDaily={total / Math.max(1, elapsedDays)}
+        categoryCount={Object.keys(categoryTotals).length}
+      />
+
 
   );
 }
