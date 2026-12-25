@@ -46,3 +46,20 @@ export function App() {
     load();
   }, [load]);
 
+  const currentItems = useMemo(() => items.filter((item) => item.date.startsWith(month)), [items, month]);
+  const total = currentItems.reduce((sum, item) => sum + Number(item.amount), 0);
+  const categoryTotals = currentItems.reduce((result, item) => {
+    result[item.category] = (result[item.category] || 0) + Number(item.amount);
+    return result;
+  }, {});
+  const selectedDate = new Date(`${month}-01T12:00:00`);
+  const elapsedDays =
+    month === monthKey(new Date())
+      ? new Date().getDate()
+      : new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0).getDate();
+
+  const shiftMonth = (delta) => {
+    const next = new Date(`${month}-02T12:00:00`);
+    next.setMonth(next.getMonth() + delta);
+    setMonth(monthKey(next));
+  };
