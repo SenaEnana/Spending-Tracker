@@ -1,5 +1,6 @@
 const DEFAULT_CODESPCACE_API =
     'https://super-duper-computing-machine-44rqpx64jgr2jrrw-8000.app.github.dev';
+    // use the correct url for the production
 
 export const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_CODESPCACE_API).replace(
     /\/$/,
