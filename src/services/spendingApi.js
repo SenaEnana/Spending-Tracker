@@ -40,8 +40,8 @@ async function request(path, options) {
                     response.status === 422
                         ? formatValidationDetail(payload.detail)
                         : typeof payload.detail === 'string'
-                          ? payload.detail
-                          : message;
+                            ? payload.detail
+                            : message;
             }
         } catch {
             message = STATUS_MESSAGES[response.status] || message;
