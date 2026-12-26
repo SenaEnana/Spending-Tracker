@@ -7,8 +7,6 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
-from fastapi.middleware.cors import CORSMiddleware
-
 app = FastAPI(title="Spending Tracker API", version="1.0.0")
 
 def database_path() -> Path:
