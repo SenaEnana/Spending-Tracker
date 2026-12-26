@@ -68,6 +68,22 @@ export async function authenticate(email, password, createAccount = false) {
     sessionStorage.setItem('pocketwise-token', response.token);
 }
 
+export function requestPasswordReset(email) {
+    return request('/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+    });
+}
+
+export function saveNewPassword(email, token, password) {
+    return request('/auth/reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, token, password }),
+    });
+}
+
 export function signOut() {
     sessionStorage.removeItem('pocketwise-token');
 }

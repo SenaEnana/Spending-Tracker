@@ -98,7 +98,9 @@ export function App() {
         setMonth(monthKey(next));
     };
 
-    if (!authenticated) return <SignIn onSignIn={handleSignIn} />;
+    if (!authenticated || window.location.pathname === '/reset-password') {
+        return <SignIn onSignIn={handleSignIn} />;
+    }
 
     async function handleAddExpense(event) {
         event.preventDefault();
