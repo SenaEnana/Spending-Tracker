@@ -796,9 +796,7 @@ footer span:first-child {
 }
 
 @media(max-width:760px) {
-    .app-shell {
-        padding: 0 20px
-    }
+.app-shell{padding:0 20px}
 
     .overview-grid {
         grid-template-columns: 1fr 1fr
