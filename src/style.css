@@ -263,8 +263,8 @@ select:focus-visible {
 
 .overview-grid {
     display: grid;
-    grid-template-columns: 1.35fr 1fr 1fr;
-    gap: 14px
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(14px, 1.6vw, 24px)
 }
 
 .total-card,
