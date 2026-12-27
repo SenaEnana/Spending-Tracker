@@ -383,9 +383,9 @@ select:focus-visible {
 
 .content-grid {
     display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 15px;
-    margin-top: 15px
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, .85fr);
+    gap: clamp(16px, 1.8vw, 28px);
+    margin-top: clamp(16px, 1.8vw, 26px)
 }
 
 .panel {
