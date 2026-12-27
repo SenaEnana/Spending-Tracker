@@ -158,7 +158,12 @@ export function App() {
 
             <section className="content-grid">
                 <TransactionsPanel
-                    items={currentItems}
+                    items={pagedItems}
+                    totalCount={currentItems.length}
+                    page={safePage}
+                    pageSize={PAGE_SIZE}
+                    totalPages={totalPages}
+                    onPageChange={setPage}
                     loading={loading}
                     onAdd={() => setModal('expense')}
                     onDelete={handleDeleteExpense}
