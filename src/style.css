@@ -542,7 +542,7 @@ select:focus-visible {
 
 .side-column {
     display: grid;
-    gap: 15px;
+    gap: clamp(16px, 1.8vw, 24px);
     align-content: start
 }
 
