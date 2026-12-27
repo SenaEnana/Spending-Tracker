@@ -18,6 +18,8 @@ export function App() {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
     const [modal, setModal] = useState('');
+    const PAGE_SIZE = 6;
+    const [page, setPage] = useState(1);
     const [form, setForm] = useState({
         description: '',
         amount: '',
