@@ -45,15 +45,41 @@ select:focus-visible {
     outline-offset: 2px
 }
 
-.pagination-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #f0f0eb;color:#868a7f;font-size:11px}
-.pagination-controls{display:flex;align-items:center;gap:6px}
-.pagination-page{padding:0 6px;color:#444a3f;font-weight:600;white-space:nowrap}
-.pagination-controls button:disabled{opacity:.4;cursor:not-allowed}
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0eb;
+    color: #868a7f;
+    font-size: 11px
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+.pagination-page {
+    padding: 0 6px;
+    color: #444a3f;
+    font-weight: 600;
+    white-space: nowrap
+}
+
+.pagination-controls button:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
 
 .app-shell {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 34px
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 clamp(24px, 4vw, 64px)
 }
 
 .topbar {
