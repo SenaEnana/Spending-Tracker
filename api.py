@@ -1,9 +1,14 @@
 import os
+import base64
+import hashlib
+import hmac
+import json
 import sqlite3
-from datetime import date
+import time
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
@@ -52,6 +57,42 @@ class Budget(BaseModel):
     amount: float = Field(ge=0, le=1_000_000_000)
 
 
+class LoginRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=256)
+
+
+def b64url(value: bytes) -> str:
+    return base64.urlsafe_b64encode(value).decode().rstrip("=")
+
+
+def auth_secret() -> bytes:
+    secret = os.getenv("AUTH_SECRET", "")
+    if len(secret) < 32:
+        raise HTTPException(status_code=503, detail="Sign-in is not configured on the server")
+    return secret.encode()
+
+
+def issue_token() -> str:
+    payload = b64url(json.dumps({"exp": int(time.time()) + 60 * 60 * 24 * 7}, separators=(",", ":")).encode())
+    signature = b64url(hmac.new(auth_secret(), payload.encode(), hashlib.sha256).digest())
+    return f"{payload}.{signature}"
+
+
+def require_auth(authorization: str | None = Header(default=None)) -> None:
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Sign in to continue")
+    try:
+        payload, signature = authorization[7:].split(".", 1)
+        expected = b64url(hmac.new(auth_secret(), payload.encode(), hashlib.sha256).digest())
+        if not hmac.compare_digest(signature, expected):
+            raise ValueError("Invalid signature")
+        details = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        if int(details["exp"]) <= int(time.time()):
+            raise ValueError("Expired token")
+    except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+        raise HTTPException(status_code=401, detail="Your session expired. Sign in again.")
+
+
 default_origins = [
     "http://localhost:8000",
     "http://localhost:5173",
@@ -82,13 +123,23 @@ def health():
     return {"status": "ok"}
 
 
-@app.get("/expenses")
+@app.post("/auth/login")
+def login(item: LoginRequest):
+    configured_password = os.getenv("APP_PASSWORD", "")
+    if not configured_password:
+        raise HTTPException(status_code=503, detail="Sign-in is not configured on the server")
+    if not hmac.compare_digest(item.password.encode(), configured_password.encode()):
+        raise HTTPException(status_code=401, detail="Incorrect password")
+    return {"token": issue_token(), "expiresIn": 60 * 60 * 24 * 7}
+
+
+@app.get("/expenses", dependencies=[Depends(require_auth)])
 def list_expenses():
     with connect() as connection:
         return [dict(row) for row in connection.execute("SELECT * FROM expenses ORDER BY date DESC, id DESC")]
 
 
-@app.post("/expenses", status_code=201)
+@app.post("/expenses", status_code=201, dependencies=[Depends(require_auth)])
 def add_expense(item: Expense):
     with connect() as connection:
         cursor = connection.execute(
@@ -98,7 +149,7 @@ def add_expense(item: Expense):
         return {"id": cursor.lastrowid}
 
 
-@app.delete("/expenses/{item_id}")
+@app.delete("/expenses/{item_id}", dependencies=[Depends(require_auth)])
 def delete_expense(item_id: int):
     with connect() as connection:
         cursor = connection.execute("DELETE FROM expenses WHERE id = ?", (item_id,))
@@ -107,13 +158,13 @@ def delete_expense(item_id: int):
     return {"deleted": True}
 
 
-@app.get("/budgets")
+@app.get("/budgets", dependencies=[Depends(require_auth)])
 def get_budgets():
     with connect() as connection:
         return {row["category"]: row["amount"] for row in connection.execute("SELECT * FROM budgets")}
 
 
-@app.put("/budgets/{category}")
+@app.put("/budgets/{category}", dependencies=[Depends(require_auth)])
 def set_budget(category: str, item: Budget):
     category = category.strip()
     if not category or len(category) > 40:
@@ -123,7 +174,7 @@ def set_budget(category: str, item: Budget):
     return {"category": category, "amount": item.amount}
 
 
-@app.get("/recommendations")
+@app.get("/recommendations", dependencies=[Depends(require_auth)])
 def recommendations(month: str | None = None):
     selected_month = month or date.today().strftime("%Y-%m")
     if len(selected_month) != 7 or selected_month[4] != "-":
@@ -154,3 +205,16 @@ def recommendations(month: str | None = None):
     if not rows:
         tips.append("Start by recording expenses for this month, then set realistic limits for your spending categories.")
     return {"recommendations": tips}
+
+
+@app.get("/backup", dependencies=[Depends(require_auth)])
+def download_backup():
+    with connect() as connection:
+        expenses = [dict(row) for row in connection.execute("SELECT * FROM expenses ORDER BY date, id")]
+        budgets = {row["category"]: row["amount"] for row in connection.execute("SELECT * FROM budgets")}
+    return {
+        "format": "pocketwise-backup-v1",
+        "createdAt": datetime.now(timezone.utc).isoformat(),
+        "expenses": expenses,
+        "budgets": budgets,
+    }

@@ -15,8 +15,9 @@ The API creates `spending.db` in the current directory by default. For a differe
 ## Deploy the API to Render
 
 1. Push this project to a Git repository and create a new Blueprint on Render from that repository. Render reads `render.yaml` to create the API service and its persistent disk.
-2. Set the service environment variable `CORS_ORIGINS` to the exact Vercel production URL, for example `https://your-project.vercel.app`. Add a comma-separated list if you also use a custom domain.
-3. Deploy and confirm the service health check at `/health` returns `{"status":"ok"}`.
+2. Set `APP_PASSWORD` to a long, unique password for the app. Render generates `AUTH_SECRET` for signing sessions. Keep both values secret and do not put them in the frontend environment.
+3. Set `CORS_ORIGINS` to the exact Vercel production URL, for example `https://your-project.vercel.app`. Add a comma-separated list if you also use a custom domain.
+4. Deploy and confirm the service health check at `/health` returns `{"status":"ok"}`.
 
 The Blueprint uses a Render Starter web service and a 1 GB persistent disk so SQLite data survives service restarts. These are paid Render resources. The disk is mounted at `/var/data`, and the API stores `spending.db` there.
 
@@ -28,9 +29,15 @@ The Blueprint uses a Render Starter web service and a 1 GB persistent disk so SQ
 
 `vercel.json` routes frontend paths back to the app entry point. The browser calls the API directly; do not add `/api` to `VITE_API_URL`.
 
+## Sign-in and backups
+
+Sign in with the `APP_PASSWORD` configured on Render. Sessions expire after seven days and are kept in the browser session storage, so signing out or closing the browser session removes the local token. The API protects expense, budget, recommendation, and backup routes. `/health` remains public for hosting checks.
+
+Use the **Backup** button in the dashboard to download a JSON file containing all expenses and budgets. Save that file somewhere safe. This is a manual export; it does not create scheduled offsite backups.
+
 ## Data and guidance
 
-The existing local `spending.db` is not uploaded by deployment, and the hosted database starts empty. If you need the expenses already on your computer, export/import them before relying on the hosted instance. Keep a separate backup of the SQLite file. Anyone who can reach the deployed site can use its API; this version does not include user accounts or sign-in, so deploy it only to a URL you are comfortable sharing. Recommendations are rule-based reminders, not personalized financial advice.
+The existing local `spending.db` is not uploaded by deployment, and the hosted database starts empty. If you need the expenses already on your computer, export/import them before relying on the hosted instance. Recommendations are rule-based reminders, not personalized financial advice.
 
 
 <!-- Will be fixed in the final steps  -->
