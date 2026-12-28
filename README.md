@@ -1,38 +1,56 @@
-# Pocketwise
+# Pocketwise Spending Tracker
 
-A spending tracker with account sign-in, monthly summaries, category budgets, and downloadable backups. Built with React, FastAPI, and SQLite.
+A React and FastAPI app for tracking expenses, setting monthly budgets, and downloading account backups. PostgreSQL stores accounts, expenses, and budgets. Each account sees its own data.
+
+## Project layout
+
+- `src/App.jsx` — dashboard state and page layout
+- `src/components/` — sign-in, transactions, budgets, summary, and guide UI
+- `src/services/spendingApi.js` — frontend API requests
+- `src/style.css` — application styles
+- `api.py` — FastAPI routes, authentication, and PostgreSQL access
+- `render.yaml` — Render API service configuration
+- `vercel.json` — frontend route fallback for Vercel
 
 ## Run locally
+
+Install Node.js, Python 3.11+, and PostgreSQL. Create a PostgreSQL database, then configure the backend environment in a root `.env` file:
+
+```env
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:5432/DATABASE
+AUTH_SECRET=replace-with-a-random-secret-of-at-least-32-characters
+CORS_ORIGINS=http://localhost:5173
+```
+
+Install dependencies:
 
 ```bash
 npm install
 python -m pip install -r requirements.txt
 ```
 
-Start the API in one terminal and the frontend in another:
+Run the API and frontend in separate terminals:
 
 ```bash
 python -m uvicorn api:app --reload
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal. The API uses `http://localhost:8000` by default. Create an account from the sign-in page; passwords must be at least 10 characters.
+Open the Vite URL printed in the terminal. Set `VITE_API_URL` in `.env.local` to `http://localhost:8000` for local development. The checked-in `.env.example` points at the current Render API.
+
+Register with an email and a password of at least 10 characters. Email verification is not enabled. The API creates its PostgreSQL tables when it starts.
 
 ## Deploy
 
-1. Push the project to GitHub.
-2. Create a Render Blueprint from the repository. It uses `render.yaml` to configure the API and persistent SQLite disk.
-3. On Render, set `CORS_ORIGINS` to your Vercel site URL. Keep the generated `AUTH_SECRET` private.
-4. Import the repository into Vercel and set `VITE_API_URL` to the Render API URL.
-5. Deploy the frontend and register your account.
+1. Create a PostgreSQL database and copy its connection string.
+2. Create a Render Blueprint from this repository. In the `pocketwise-api` service, set `DATABASE_URL` to the connection string and `CORS_ORIGINS` to the exact Vercel site origin, such as `https://your-app.vercel.app`. Render generates `AUTH_SECRET` from `render.yaml`.
+3. Deploy the Render API and check that `/health` returns `{"status":"ok"}`.
+4. Import the repository into Vercel. Set `VITE_API_URL` to the Render API origin, then deploy the frontend.
 
-The Render Starter service and persistent disk are paid. The local `spending.db` is not uploaded, so hosted data starts empty unless you migrate it separately.
+The Render Blueprint creates the API service, but does not create the PostgreSQL database. The configured Render Starter web service is paid. The local SQLite file from earlier versions is not used or migrated by this PostgreSQL setup.
 
 ## Backups
 
-Use **Backup** in the dashboard to download your expenses and budgets as JSON. This is a manual backup; save the file somewhere safe.
+Use **Backup** in the dashboard to download that account’s expenses and budgets as JSON. This is a manual export; save the file somewhere safe.
 
-Email verification is not enabled. Recommendations are simple budget reminders, not financial advice.
-
-## Author
-Sena Adane
+Recommendations are simple budget reminders, not financial advice.
