@@ -1,8 +1,7 @@
-const DEFAULT_CODESPCACE_API =
-    'http://localhost:8000';
-// use the correct url for the production
+const DEFAULT_API =
+    'https://pocket-wise-antq.onrender.com';
 
-export const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_CODESPCACE_API).replace(
+export const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API).replace(
     /\/$/,
     ''
 );
