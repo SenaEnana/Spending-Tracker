@@ -159,17 +159,11 @@ def issue_token(user_id: int) -> str:
 
 
 def require_auth(
-    authorization: str | None = Header(default=None)
+    credentials: HTTPAuthorizationCredentials = Depends(security)
 ) -> int:
 
-    if not authorization or not authorization.startswith("Bearer "):
-        raise HTTPException(
-            status_code=401,
-            detail="Sign in to continue"
-        )
-
     try:
-        payload, signature = authorization[7:].split(".", 1)
+        payload, signature = credentials.credentials.split(".", 1)
 
         expected = b64url(
             hmac.new(
