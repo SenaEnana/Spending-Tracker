@@ -7,6 +7,7 @@ import os
 import re
 import secrets
 import time
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
 
