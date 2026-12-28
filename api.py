@@ -135,7 +135,7 @@ def create_account(credentials: AccountCredentials) -> dict:
     with connect() as connection:
         try:
             cursor = connection.execute(
-                "INSERT INTO users(email, password_hash, created_at) VALUES (?, ?, ?)",
+                "INSERT INTO users(email, password_hash, created_at) VALUES (%s, %s, %s)",
                 (credentials.email, password_digest(credentials.password), datetime.now(timezone.utc).isoformat()),
             )
         except psycopg2.IntegrityError:
@@ -196,7 +196,7 @@ def list_expenses(user_id: int = Depends(require_auth)):
 @app.post("/expenses", status_code=201)
 def add_expense(item: Expense, user_id: int = Depends(require_auth)):
     with connect() as connection:
-        cursor = connection.execute("INSERT INTO expenses(description, amount, category, date, user_id) VALUES (?, ?, ?, ?, ?)", (item.description, item.amount, item.category, item.date.isoformat(), user_id))
+        cursor = connection.execute("INSERT INTO expenses(description, amount, category, date, user_id) VALUES (%s, %s, %s, %s, %s)", (item.description, item.amount, item.category, item.date.isoformat(), user_id))
         return {"id": cursor.lastrowid}
 
 
@@ -221,7 +221,7 @@ def set_budget(category: str, item: Budget, user_id: int = Depends(require_auth)
     if not category or len(category) > 40:
         raise HTTPException(status_code=422, detail="Category must be between 1 and 40 characters")
     with connect() as connection:
-        connection.execute("INSERT OR REPLACE INTO budgets(user_id, category, amount) VALUES (?, ?, ?)", (user_id, category, item.amount))
+        connection.execute("INSERT OR REPLACE INTO budgets(user_id, category, amount) VALUES (%s, %s, %s)", (user_id, category, item.amount))
     return {"category": category, "amount": item.amount}
 
 
