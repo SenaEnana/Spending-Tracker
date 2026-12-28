@@ -4,7 +4,7 @@ import hmac
 import json
 import os
 import re
-import sqlite3
+import psycopg2
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -22,9 +22,9 @@ def database_path() -> Path:
     return data_dir / "spending.db"
 
 
-def connect() -> sqlite3.Connection:
-    connection = sqlite3.connect(database_path())
-    connection.row_factory = sqlite3.Row
+def connect() -> psycopg2.Connection:
+    connection = psycopg2.connect(database_path())
+    connection.row_factory = psycopg2.Row
     return connection
 
 
@@ -138,7 +138,7 @@ def create_account(credentials: AccountCredentials) -> dict:
                 "INSERT INTO users(email, password_hash, created_at) VALUES (?, ?, ?)",
                 (credentials.email, password_digest(credentials.password), datetime.now(timezone.utc).isoformat()),
             )
-        except sqlite3.IntegrityError:
+        except psycopg2.IntegrityError:
             raise HTTPException(status_code=409, detail="An account with this email already exists")
         user_id = cursor.lastrowid
         if connection.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 1:
