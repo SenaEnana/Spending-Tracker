@@ -22,10 +22,9 @@ from pydantic import BaseModel, Field, field_validator
 
 load_dotenv()
 
-app = FastAPI(title="Spending Tracker API", 
-version="1.1.0",
-security = HTTPBearer())
+app = FastAPI(title="Spending Tracker API", version="1.1.0",)
 
+security = HTTPBearer()
 
 # ---------------- DATABASE ----------------
 
