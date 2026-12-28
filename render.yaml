@@ -1,3 +1,4 @@
+
 services:
   - type: web
     name: pocketwise-api
@@ -6,14 +7,10 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn api:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
-    disk:
-      name: pocketwise-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
-      - key: DATA_DIR
-        value: /var/data
-      - key: CORS_ORIGINS
+      - key: DATABASE_URL
         sync: false
       - key: AUTH_SECRET
         generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
