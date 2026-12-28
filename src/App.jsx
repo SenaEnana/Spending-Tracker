@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { API_URL, createExpense, downloadBackup, fetchDashboardData, hasSession, removeExpense, signIn, signOut, upsertBudget } from './services/spendingApi';
+import { API_URL, authenticate, createExpense, downloadBackup, fetchDashboardData, hasSession, removeExpense, signOut, upsertBudget } from './services/spendingApi';
 import { BudgetsPanel } from './components/BudgetsPanel';
 import { FinanceModal } from './components/FinanceModal';
 import { GuideCard } from './components/GuideCard';
@@ -55,8 +55,8 @@ export function App() {
         if (authenticated) load();
     }, [authenticated, load]);
 
-    async function handleSignIn(password) {
-        await signIn(password);
+    async function handleSignIn(email, password, createAccount) {
+        await authenticate(email, password, createAccount);
         setAuthenticated(true);
     }
 

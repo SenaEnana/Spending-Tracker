@@ -60,11 +60,11 @@ async function request(path, options) {
     return response.json();
 }
 
-export async function signIn(password) {
-    const response = await request('/auth/login', {
+export async function authenticate(email, password, createAccount = false) {
+    const response = await request(createAccount ? '/auth/register' : '/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password }),
+        body: JSON.stringify({ email, password }),
     });
     sessionStorage.setItem('pocketwise-token', response.token);
 }
