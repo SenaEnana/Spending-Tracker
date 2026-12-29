@@ -206,7 +206,7 @@ export function App() {
 
             <footer>
                 <span>pocketwise</span>
-                <span>Developed by Sena Adane in collaboration with OpenAI.</span>
+                <span className="footer-credit">Developed by Sena Adane in collaboration with OpenAI.</span>
             </footer>
 
             <FinanceModal

@@ -754,14 +754,19 @@ footer {
     display: flex;
     justify-content: space-between;
     padding: 21px 2px 24px;
-    color: #a2a49a;
+    color: #62665d;
     font-size: 10px
 }
 
 footer span:first-child {
     font-weight: 700;
-    color: #6e7861;
+    color: #677a3f;
     letter-spacing: .3px
+}
+
+footer .footer-credit {
+    color: #454184;
+    font-weight: 500
 }
 
 .modal-backdrop {
