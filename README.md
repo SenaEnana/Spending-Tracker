@@ -54,3 +54,7 @@ The Render Blueprint creates the API service, but does not create the PostgreSQL
 Use **Backup** in the dashboard to download that account’s expenses and budgets as JSON. This is a manual export; save the file somewhere safe.
 
 Recommendations are simple budget reminders, not financial advice.
+
+## Author
+
+Sena Adane
