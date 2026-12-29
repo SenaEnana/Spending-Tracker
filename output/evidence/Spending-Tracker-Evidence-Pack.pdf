@@ -1,0 +1,291 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 5405 >>
+stream
+0.27 0.25 0.52 rg
+0 755 612 37 re f
+1 1 1 rg
+BT /F2 10 Tf 54 768 Td (POCKETWISE  |  PROJECT EVIDENCE) Tj ET
+0 0 0 rg
+0.27 0.25 0.52 rg
+BT /F2 22 Tf 54.0 730.0 Td (Spending Tracker - Codex Evidence Pack) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 696.0 Td (Generated: 2026-12-26 \(UTC\)) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 684.0 Td (Project: Pocketwise Spending Tracker) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 672.0 Td (Repository: SenaEnana/Spending-Tracker \(https://github.com/SenaEnana/Spending-Tracker\)) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 660.0 Td (Current branch: main) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 648.0 Td (Working tree at generation: clean; main matches origin/main) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 623.0 Td (Purpose and evidence limits) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 598.0 Td (This pack records the visible project work and outcomes from the Codex conversation, plus the) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 586.0 Td (repository state checked while creating it. It is a concise activity record, not a full platform) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 574.0 Td (audit log or a verbatim transcript.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 557.0 Td (The session does not expose exact per-message timestamps, per-turn token counts, hidden) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 545.0 Td (reasoning effort, or a complete export of every intermediate assistant message. Those values are) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 533.0 Td (marked unavailable below rather than estimated. Only user-visible decisions and project actions) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 521.0 Td (are summarized; private reasoning is not included.) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 496.0 Td (Project state) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 471.0 Td (The project is a React + Vite frontend with a FastAPI backend and PostgreSQL storage. Account) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 459.0 Td (records, expenses, and budgets are scoped by user. The UI includes monthly summaries,) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 447.0 Td (transaction pagination, budget progress, recommendations, account registration/login, and a) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 435.0 Td (manual per-account JSON backup.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 418.0 Td (The current sign-in screen has no email verification and no forgot-password option. Password) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 406.0 Td (recovery was explored, then removed because outbound email could not be configured without a) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 394.0 Td (verified sender domain. The current repository contains no Resend reset-email configuration.) Tj ET
+0.37 0.43 0.25 rg
+BT /F2 11 Tf 54.0 373.0 Td (Deployment configuration found) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 352.0 Td (* Vercel frontend: https://pocket-wise-zeta.vercel.app/ \(provided by the user and reviewed) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 340.0 Td (in a browser\).) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 328.0 Td (* Frontend API configuration: .env.example and the frontend service point to) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 316.0 Td (https://pocket-wise-antq.onrender.com.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 304.0 Td (* Render API blueprint: render.yaml specifies a Python web service, DATABASE_URL, a) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 292.0 Td (generated AUTH_SECRET, and CORS_ORIGINS.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 280.0 Td (* The Render blueprint does not provision PostgreSQL; a database and its connection string) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 268.0 Td (must be configured separately.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 256.0 Td (* vercel.json routes app paths to index.html.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 244.0 Td (* Email verification is off. JSON backup is manual. Existing local SQLite data is not) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 232.0 Td (migrated to PostgreSQL by this setup.) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 207.0 Td (Work and conversation record) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 182.0 Td (The following entries summarize the user request and the resulting visible work. Individual) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 170.0 Td (message timestamps are unavailable.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 153.0 Td (1. Project overview. The user asked for an explanation of the project. The repository was) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 141.0 Td (inspected and described as a React/Vite + FastAPI + SQLite app with expense and budget) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 129.0 Td (endpoints.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 117.0 Td (2. Upgrade and deployment direction. The user chose Vercel for the frontend and Render for the) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 105.0 Td (backend. Deployment configuration and a more complete dashboard were prepared.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 93.0 Td (3. Dashboard update. The UI gained monthly navigation and summaries, category counts,) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 81.0 Td (transaction entry/deletion, budget setup/progress, and a modular layout. The palette was changed) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 69.0 Td (to indigo with light green accents.) Tj ET
+0.40 0.42 0.46 rg
+BT /F1 8 Tf 54 28 Td (Evidence pack  |  Page 1 of 3) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 6282 >>
+stream
+0.27 0.25 0.52 rg
+0 755 612 37 re f
+1 1 1 rg
+BT /F2 10 Tf 54 768 Td (POCKETWISE  |  PROJECT EVIDENCE) Tj ET
+0 0 0 rg
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 735.0 Td (4. Read-only review requests. The user requested multiple no-edit reviews. Project structure,) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 723.0 Td (changes, branches, and deployment details were inspected and reported without file changes) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 711.0 Td (during those requests.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 699.0 Td (5. Account access and backup. A registration/login flow, signed expiring sessions, user-scoped) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 687.0 Td (API access, and a manual JSON backup download were added. A 503 issue was traced to missing) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 675.0 Td (authentication configuration; registration replaced the original shared-password approach.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 663.0 Td (6. Email verification discussion. Resend and the need for a verified sending domain were) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 651.0 Td (discussed. The user chose to leave email verification out until a domain is available.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 639.0 Td (7. PostgreSQL and project docs. The repository later moved to PostgreSQL. README and AGENTS.md) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 627.0 Td (were updated to document the current architecture and setup. The README author credit is Sena) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 615.0 Td (Adane.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 603.0 Td (8. Sign-in and footer polish. Sign-in field spacing/placeholders were adjusted. The footer) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 591.0 Td (credit was updated to Developed by Sena Adane in collaboration with OpenAI, with improved) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 579.0 Td (contrast and bold names.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 567.0 Td (9. Password recovery attempt. A Resend-backed password reset flow was added, then removed when) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 555.0 Td (the user confirmed there was no verified sending domain. Its routes, UI controls, Render) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 543.0 Td (variables, and README instructions were removed. This leaves no broken forgot-password action in) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 531.0 Td (the current source.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 519.0 Td (10. Live site check. The public Vercel URL showed the sign-in screen; no browser console errors) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 507.0 Td (were observed during that inspection. The authenticated dashboard was not inspected because no) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 495.0 Td (account credentials were supplied.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 483.0 Td (11. Final docs and evidence request. The README was aligned to PostgreSQL and deployment) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 471.0 Td (configuration, and this evidence pack was generated.) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 446.0 Td (Pull request history) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 421.0 Td (Local Git history on main contains merge commits for PRs #1 through #15. The latest merge is PR) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 409.0 Td (#15 \(feat/add-forgot-password\); a later commit removed that feature after the user decided to) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 397.0 Td (defer email sending. PR #14 introduced the PostgreSQL database structure. PR #12 added) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 385.0 Td (transaction pagination. PR #13 is the issue-checking fix.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 368.0 Td (The merge commits establish that these PRs were merged into the local/current main history.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 356.0 Td (Per-PR review discussions and CI/check results were not available from the connected tooling) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 344.0 Td (during this evidence pass, so this pack does not claim that every PR check passed.) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 319.0 Td (Verification and capabilities used) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 294.0 Td (* Project files and Git history were read using shell/file tools; code and documentation) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 282.0 Td (changes were made in the shared workspace.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 270.0 Td (* npm run build succeeded after the account, sign-in, layout, and forgot-password removal) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 258.0 Td (changes. Vite emitted two non-fatal lucide-react module-directive notices.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 246.0 Td (* python -m py_compile api.py succeeded after backend auth, PostgreSQL, and forgot-password) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 234.0 Td (removal changes.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 222.0 Td (* git diff --check passed during final changes.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 210.0 Td (* The live Vercel sign-in page was inspected with browser automation; it rendered and had) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 198.0 Td (no captured console errors at the time of inspection.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 186.0 Td (* Current repository state was read with Git status, log, branch, and configuration) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 174.0 Td (inspection.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 162.0 Td (* Web search was used to confirm Resends sender-domain requirement and email sending) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 150.0 Td (constraints.) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 138.0 Td (* No sub-agents were used. No deployment was launched by Codex in this recorded work;) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 66.0 126.0 Td (hosting configuration is present, and the user indicated they would redeploy the backend.) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 101.0 Td (Runtime metadata available) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 76.0 Td (Field | Evidence) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 64.0 Td (Assistant identity | Codex based on GPT-6, according to the session configuration) Tj ET
+0.40 0.42 0.46 rg
+BT /F1 8 Tf 54 28 Td (Evidence pack  |  Page 2 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1550 >>
+stream
+0.27 0.25 0.52 rg
+0 755 612 37 re f
+1 1 1 rg
+BT /F2 10 Tf 54 768 Td (POCKETWISE  |  PROJECT EVIDENCE) Tj ET
+0 0 0 rg
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 735.0 Td (Model identifier for each individual turn | Not exposed) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 723.0 Td (Reasoning effort per turn | Not exposed) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 711.0 Td (Exact input/output token counts per turn | Not exposed) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 699.0 Td (Exact timestamps for each chat message | Not exposed) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 687.0 Td (Evidence pack generation time | 2026-12-26 14:33 UTC) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 675.0 Td (Project directory | C:\\projects\\Spending-Tracker) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 663.0 Td (User-selected hosts | Vercel frontend; Render API) Tj ET
+0.27 0.25 0.52 rg
+BT /F2 14 Tf 54.0 638.0 Td (Current operational notes) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 613.0 Td (Before relying on the hosted app, confirm in Render that DATABASE_URL, AUTH_SECRET, and) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 601.0 Td (CORS_ORIGINS are set correctly, and confirm the PostgreSQL database is running. The frontend API) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 589.0 Td (origin must match the Render service. Email verification and password recovery remain) Tj ET
+0.16 0.17 0.18 rg
+BT /F1 9 Tf 54.0 577.0 Td (intentionally absent. Users should download and store JSON backups manually.) Tj ET
+0.40 0.42 0.46 rg
+BT /F1 8 Tf 54 28 Td (Evidence pack  |  Page 3 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 9 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >>
+endobj
+10 0 obj
+<< /Type /Catalog /Pages 9 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000000160 00000 n 
+0000005617 00000 n 
+0000005753 00000 n 
+0000012087 00000 n 
+0000012223 00000 n 
+0000013825 00000 n 
+0000013961 00000 n 
+0000014030 00000 n 
+trailer
+<< /Size 11 /Root 10 0 R >>
+startxref
+14080
+%%EOF
