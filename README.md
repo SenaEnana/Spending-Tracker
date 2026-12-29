@@ -44,19 +44,14 @@ Register with an email and a password of at least 10 characters. Email verificat
 
 1. Create a PostgreSQL database and copy its connection string.
 2. Create a Render Blueprint from this repository. In the `pocketwise-api` service, set `DATABASE_URL` to the connection string and `CORS_ORIGINS` to the exact Vercel site origin, such as `https://your-app.vercel.app`. Render generates `AUTH_SECRET` from `render.yaml`.
-3. Set `APP_URL` to the Vercel site origin. To enable password reset email, set `RESEND_API_KEY` and `EMAIL_FROM` to a sender on a domain verified in Resend. Without these email settings, password reset requests report that the mail service is not configured.
-4. Deploy the Render API and check that `/health` returns `{"status":"ok"}`.
-5. Import the repository into Vercel. Set `VITE_API_URL` to the Render API origin, then deploy the frontend.
+3. Deploy the Render API and check that `/health` returns `{"status":"ok"}`.
+4. Import the repository into Vercel. Set `VITE_API_URL` to the Render API origin, then deploy the frontend.
 
 The Render Blueprint creates the API service, but does not create the PostgreSQL database. The configured Render Starter web service is paid. The local SQLite file from earlier versions is not used or migrated by this PostgreSQL setup.
 
 ## Backups
 
 Use **Backup** in the dashboard to download that account’s expenses and budgets as JSON. This is a manual export; save the file somewhere safe.
-
-## Password recovery
-
-The sign-in page can email a one-hour password reset link through Resend. Configure `RESEND_API_KEY`, `EMAIL_FROM`, and `APP_URL` on Render. Resend requires a verified sending domain to deliver to users; until those settings are ready, users cannot complete password recovery by email.
 
 Recommendations are simple budget reminders, not financial advice.
 
