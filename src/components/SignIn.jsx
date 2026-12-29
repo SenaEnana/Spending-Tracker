@@ -27,10 +27,14 @@ export function SignIn({ onSignIn }) {
             <p className="eyebrow">YOUR PERSONAL FINANCE DASHBOARD</p>
             <h1>Welcome back</h1>
             <p className="signin-copy">{createAccount ? 'Create an account to keep your spending data private to you.' : 'Sign in to open your spending dashboard.'}</p>
-            <label htmlFor="signin-email">Email address</label>
-            <input id="signin-email" autoFocus type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} required />
-            <label htmlFor="signin-password">Password</label>
-            <input id="signin-password" type="password" autoComplete={createAccount ? 'new-password' : 'current-password'} minLength="10" value={password} onChange={event => setPassword(event.target.value)} required />
+            <div className="signin-field">
+                <label htmlFor="signin-email">Email address</label>
+                <input id="signin-email" autoFocus type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={event => setEmail(event.target.value)} required />
+            </div>
+            <div className="signin-field">
+                <label htmlFor="signin-password">Password</label>
+                <input id="signin-password" type="password" autoComplete={createAccount ? 'new-password' : 'current-password'} minLength="10" placeholder={createAccount ? 'At least 10 characters' : 'Enter your password'} value={password} onChange={event => setPassword(event.target.value)} required />
+            </div>
             {error && <p className="signin-error" role="alert">{error}</p>}
             <button className="primary-button" disabled={busy}><KeyRound size={16} /> {busy ? 'Please wait…' : createAccount ? 'Create account' : 'Sign in'}</button>
             <button type="button" className="auth-switch" onClick={() => { setCreateAccount(!createAccount); setError(''); }}>
